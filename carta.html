@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Carta para Ti 🐼</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --panda-black: #2d3436;
+            --bamboo-green: #00b894;
+            --white: #ffffff;
+            --light-grey: #f1f2f6;
+            --parchment: #fffdf5;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f7f9fb;
+            color: var(--panda-black);
+            text-align: center;
+            animation: fadeInPage 1s ease-out;
+            overflow-x: hidden;
+        }
+
+        /* --- DECORACIONES LATERALES (NUEVO) --- */
+        .side-panda {
+            position: fixed;
+            bottom: 40px;
+            font-size: 5rem;
+            opacity: 0.15;
+            z-index: -1; /* Se mantiene al fondo para no tapar nada */
+            pointer-events: none;
+        }
+        .left { left: 40px; transform: rotate(-10deg); }
+        .right { right: 40px; transform: rotate(10deg); }
+
+        header { background: var(--white); padding: 40px 20px 10px; }
+        h1 { font-family: 'Fredoka One', cursive; font-size: 2.5rem; margin: 0; }
+
+        nav { background: var(--white); padding: 10px 0 30px; border-bottom: 5px solid var(--bamboo-green); }
+        .menu-container { display: flex; justify-content: center; gap: 10px; max-width: 400px; margin: 0 auto; padding: 0 10px; }
+        .menu-item { text-decoration: none; color: var(--panda-black); font-weight: 700; padding: 10px 15px; border-radius: 25px; background: var(--light-grey); transition: 0.3s; font-size: 0.85rem; flex: 1; }
+        .menu-item:hover { background: var(--bamboo-green); color: white; }
+        .menu-item.active { background: var(--panda-black); color: white; }
+
+        .scrapbook-wrapper {
+            max-width: 580px;
+            margin: 60px auto;
+            position: relative;
+            padding: 20px;
+        }
+
+        .letter-container {
+            background-color: var(--parchment);
+            padding: 80px 50px 100px;
+            border-radius: 2px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 1px solid #e0e0e0;
+            position: relative;
+            z-index: 2;
+            text-align: left;
+        }
+
+        .letter-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.7rem;
+            line-height: 1.8;
+            color: #2d3436;
+            white-space: pre-wrap;
+            position: relative;
+            z-index: 3;
+        }
+
+        /* Fotos en los bordes */
+        .edge-photo {
+            position: absolute;
+            background: white;
+            padding: 8px 8px 25px 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            width: 120px;
+            z-index: 5;
+            transition: 0.3s;
+        }
+
+        .edge-photo img { width: 100%; height: 120px; object-fit: cover; }
+        .edge-photo:hover { transform: scale(1.1) rotate(0deg) !important; z-index: 10; }
+
+        /* Ajuste de posiciones originales */
+        .p1 { top: -30px; left: -25px; transform: rotate(-12deg); }
+        .p2 { top: -20px; right: -20px; transform: rotate(10deg); }
+        .p3 { bottom: 60px; left: -35px; transform: rotate(-8deg); }
+        .p4 { bottom: -30px; right: -45px; transform: rotate(15deg); }
+
+        /* Sello final a la derecha */
+        .photo-seal {
+            width: 90px;
+            height: 90px;
+            margin: 20px 0 0 auto;
+            border: 5px solid white;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            overflow: hidden;
+            display: block;
+            transform: rotate(5deg);
+        }
+
+        .photo-seal img { width: 100%; height: 100%; object-fit: cover; }
+
+        .panda-signature { 
+            text-align: right; 
+            font-size: 2.5rem; 
+            margin-top: 10px; 
+            position: relative;
+            z-index: 3;
+        }
+
+        footer { margin-top: 50px; padding-bottom: 40px; color: #b2bec3; }
+    </style>
+</head>
+<body>
+
+<div class="side-panda left">🎋</div>
+<div class="side-panda right">🐾</div>
+
+<header>
+    <h1>🐼 Una cartita para ti... 🐼</h1>
+</header>
+
+<nav>
+    <div class="menu-container">
+        <a href="index.html" class="menu-item">Inicio</a>
+        <a href="carta.html" class="menu-item active">Carta</a>
+        <a href="gacha.html" class="menu-item">Gacha</a>
+    </div>
+</nav>
+
+<main>
+    <div class="scrapbook-wrapper">
+        <div class="edge-photo p1"><img src="imagenes/1.png" alt="1"></div>
+        <div class="edge-photo p2"><img src="imagenes/2.png" alt="2"></div>
+        <div class="edge-photo p3"><img src="imagenes/3.jpg" alt="3"></div>
+        <div class="edge-photo p4"><img src="imagenes/4.png" alt="4"></div>
+
+        <div class="letter-container">
+            <div class="letter-text">
+Querida Angie,
+
+Princesa mía, hoy es un día muy especial, aunque se que te cuesta verlo.
+Naciste tu, la persona que más amo en este mundo, por ello no puedo dejarlo en un simple día.
+No solo te deseo un feliz cumpleaños, te deseo todo lo mejor de este mundo. Eres alguién increible,
+una personita que me ilumino dentro de toda mi oscuridad, que me dio la mano, me ayudo, me apoyo, me hizo y me hace muy feliz cada día.
+Hoy es tu cumpleaños, el cumpleaños de la personita que hace que mi mundo sea un lugar mejor. 
+Espero que puedas encontrar las fuerzas para seguir creciendo, consigas todo lo que quieras...
+Y espero que me permitas seguir ahi para ti hasta el final de nuestros días ❤️
+Te amo mucho, Angie. ¡Feliz cumpleaños!
+                                                        
+            </div>
+
+            <div class="photo-seal">
+                <img src="https://cdn2.cdnstep.com/MpxkvJXvfz8LNsuVG3Di/cover-1.thumb256.png" alt="Sello Amor">
+            </div>
+            <div class="panda-signature">🐼❤️</div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>3 de Marzo • Hecho con amor</p>
+</footer>
+
+</body>
+</html>

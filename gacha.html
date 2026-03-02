@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gacha de Premios 🐼</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --panda-black: #2d3436;
+            --bamboo-green: #00b894;
+            --white: #ffffff;
+            --light-grey: #f1f2f6;
+            --accent-pink: #ff7675;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f7f9fb;
+            color: var(--panda-black);
+            text-align: center;
+            animation: fadeInPage 0.8s ease-out;
+            overflow-x: hidden;
+        }
+
+        .side-panda {
+            position: fixed;
+            bottom: 40px;
+            font-size: 5rem;
+            opacity: 0.15;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .left { left: 40px; transform: rotate(-10deg); }
+        .right { right: 40px; transform: rotate(10deg); }
+
+        header { background: var(--white); padding: 40px 20px 10px; }
+        h1 { font-family: 'Fredoka One', cursive; font-size: 2.8rem; margin: 0; }
+
+        nav {
+            background: var(--white);
+            padding: 10px 0 30px;
+            border-bottom: 5px solid var(--bamboo-green);
+            margin-bottom: 40px;
+        }
+
+        .menu-container {
+            display: flex; justify-content: center; gap: 10px; max-width: 400px; margin: 0 auto;
+        }
+
+        .menu-item {
+            text-decoration: none; color: var(--panda-black); font-weight: 700;
+            padding: 10px 20px; border-radius: 25px; background: var(--light-grey);
+            transition: 0.3s; font-size: 0.9rem; flex: 1;
+        }
+
+        .menu-item:hover { background: var(--bamboo-green); color: white; }
+        .menu-item.active { background: var(--panda-black); color: white; }
+
+        .gacha-main {
+            max-width: 600px; margin: 0 auto; padding: 20px; min-height: 450px;
+        }
+
+        .panda-trigger {
+            display: inline-block;
+            cursor: pointer;
+            position: relative;
+            width: 200px;
+            height: 200px;
+            transition: transform 0.2s;
+            margin-bottom: 20px;
+            background-color: white; 
+            border-radius: 50%;
+            padding: 10px;
+            border: 5px solid var(--bamboo-green);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .panda-trigger img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .shaking { animation: shake 0.6s ease-in-out infinite; }
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            20% { transform: rotate(7deg); }
+            40% { transform: rotate(-7deg); }
+            60% { transform: rotate(4deg); }
+            80% { transform: rotate(-4deg); }
+        }
+
+        .prize-card {
+            background: white;
+            border-radius: 25px;
+            padding: 30px 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            border: 4px solid var(--bamboo-green);
+            display: none;
+            animation: slideUp 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            margin-bottom: 40px;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .collection-section {
+            margin-top: 50px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 30px;
+            border: 2px dashed #ccc;
+            position: relative;
+        }
+
+        .collection-section h3 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--panda-black);
+            margin-bottom: 20px;
+        }
+
+        /* Botón de borrar historial */
+        .btn-clear {
+            background: none;
+            border: none;
+            color: #b2bec3;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-decoration: underline;
+            margin-top: 15px;
+            transition: color 0.3s;
+        }
+        .btn-clear:hover { color: var(--accent-pink); }
+
+        .history-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+        }
+
+        .history-item {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .btn-reset {
+            background: var(--panda-black);
+            color: white; border: none; padding: 12px 30px;
+            border-radius: 50px; font-family: 'Fredoka One', cursive;
+            cursor: pointer; margin-top: 15px;
+        }
+
+        footer { margin-top: 60px; padding-bottom: 40px; color: #b2bec3; }
+    </style>
+</head>
+<body>
+
+<div class="side-panda left">🎋</div>
+<div class="side-panda right">🐾</div>
+
+<header>
+    <h1>🐼 Gacha de Premios 🐼</h1>
+</header>
+
+<nav>
+    <div class="menu-container">
+        <a href="index.html" class="menu-item">Inicio</a>
+        <a href="carta.html" class="menu-item">Carta</a>
+        <a href="gacha.html" class="menu-item active">Gacha</a>
+    </div>
+</nav>
+
+<main class="gacha-main">
+    <div id="gameArea">
+        <p style="font-size: 1.1rem; margin-bottom: 20px;">¡Toca al pandita para recibir tu regalo!</p>
+        <div id="pandaBtn" class="panda-trigger" onclick="startGacha()">
+            <img src="https://img.freepik.com/premium-vector/cute-panda-holding-gift-box-cartoon-vector-icon-illustration-animal-holiday-icon-concept-isolated_138676-9153.jpg" alt="Panda">
+        </div>
+    </div>
+
+    <div id="prizeDisplay" class="prize-card">
+        <div style="font-size: 3rem;" id="pEmoji">✨</div>
+        <h2 style="font-family: 'Fredoka One'; color: var(--accent-pink);">¡NUEVO REGALO!</h2>
+        <p id="pText" style="font-size: 1.3rem; font-weight: bold;"></p>
+        <button class="btn-reset" onclick="resetGame()">¡Conseguir otro!</button>
+    </div>
+
+    <div class="collection-section">
+        <h3>🎁 Tarjetitas que conseguiste</h3>
+        <div id="emptyMessage" style="color: #999; font-style: italic;">Aún no tienes tarjetitas... ¡Toca al panda!</div>
+        <ul id="historyList" class="history-list"></ul>
+        <button id="clearBtn" class="btn-clear" onclick="clearHistory()" style="display:none;">Borrar mi colección</button>
+    </div>
+</main>
+
+<footer>
+    <p>3 de Marzo • Hecho con amor ❤️</p>
+</footer>
+
+<script>
+    const premios = [
+        { t: "Un vale para 1000 besos", e: "😘" },
+        { t: "Cena en tu lugar favorito para cuando nos veamos", e: "🍕" },
+        { t: "Masaje para cuando nos veamos", e: "💆‍♀️" },
+        { t: "Tarde de pelis y palomitas", e: "🍿" },
+        { t: "Un tiramisu entero solo para ti", e: "🍦" },
+        { t: "Abrazo de oso infinito", e: "🫂" },
+        { t: "Jugamos lo que quieras", e: "🕹️" },
+        { t: "Vale para hacer lo que quieras", e: "❤️" }
+    ];
+
+    window.onload = function() {
+        renderHistory();
+    };
+
+    function startGacha() {
+        const btn = document.getElementById('pandaBtn');
+        btn.classList.add('shaking');
+
+        setTimeout(() => {
+            btn.classList.remove('shaking');
+            document.getElementById('gameArea').style.display = 'none';
+            
+            const suerte = premios[Math.floor(Math.random() * premios.length)];
+            
+            document.getElementById('pEmoji').innerText = suerte.e;
+            document.getElementById('pText').innerText = suerte.t;
+            document.getElementById('prizeDisplay').style.display = 'block';
+
+            saveToHistory(suerte);
+        }, 1000);
+    }
+
+    function saveToHistory(premio) {
+        let history = JSON.parse(localStorage.getItem('misRegalos')) || [];
+        history.unshift(premio);
+        localStorage.setItem('misRegalos', JSON.stringify(history));
+        renderHistory();
+    }
+
+    function renderHistory() {
+        const list = document.getElementById('historyList');
+        const emptyMsg = document.getElementById('emptyMessage');
+        const clearBtn = document.getElementById('clearBtn');
+        let history = JSON.parse(localStorage.getItem('misRegalos')) || [];
+
+        if (history.length > 0) {
+            emptyMsg.style.display = 'none';
+            clearBtn.style.display = 'inline-block';
+            list.innerHTML = '';
+            history.forEach(item => {
+                const li = document.createElement('li');
+                li.className = 'history-item';
+                li.innerHTML = `<span>${item.e}</span> ${item.t}`;
+                list.appendChild(li);
+            });
+        } else {
+            emptyMsg.style.display = 'block';
+            clearBtn.style.display = 'none';
+            list.innerHTML = '';
+        }
+    }
+
+    function clearHistory() {
+        if(confirm("¿Seguro que quieres borrar todos tus premios coleccionados?")) {
+            localStorage.removeItem('misRegalos');
+            renderHistory();
+        }
+    }
+
+    function resetGame() {
+        document.getElementById('prizeDisplay').style.display = 'none';
+        document.getElementById('gameArea').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panda Surprise 🐼</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --panda-black: #2d3436;
+            --bamboo-green: #00b894;
+            --white: #ffffff;
+            --light-grey: #f1f2f6;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f7f9fb;
+            color: var(--panda-black);
+            text-align: center;
+            animation: fadeInPage 0.8s ease-out;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: var(--white);
+            padding: 40px 20px 20px;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.8rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #636e72;
+            margin-top: 10px;
+        }
+
+        nav {
+            background: var(--white);
+            padding: 10px 0 30px;
+            border-bottom: 5px solid var(--bamboo-green);
+            margin-bottom: 40px;
+        }
+
+        .menu-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            text-decoration: none;
+            color: var(--panda-black);
+            font-weight: 700;
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: var(--light-grey);
+            transition: 0.3s;
+            font-size: 0.9rem;
+            flex: 1;
+        }
+
+        .menu-item:hover { background: var(--bamboo-green); color: white; }
+        .menu-item.active { background: var(--panda-black); color: white; }
+
+        /* Contenedor central para que no se vea vacío */
+        .content-box {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 350px;
+            margin: 0 auto 40px;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            border-radius: 10px;
+            display: block;
+        }
+
+        /* Tarjetas horizontales corregidas */
+        .info-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            width: 180px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border-bottom: 4px solid var(--bamboo-green);
+            transition: 0.3s;
+        }
+
+        .info-card:hover { transform: translateY(-5px); }
+        .info-card span { font-size: 2.2rem; display: block; margin-bottom: 10px; }
+        .info-card p { margin: 0; font-weight: bold; color: var(--panda-black); }
+
+        .btn-action {
+            background: var(--bamboo-green);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Fredoka One', cursive;
+            transition: 0.3s;
+            box-shadow: 0 5px 20px rgba(0,184,148,0.4);
+            margin: 20px;
+        }
+
+        .btn-action:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+        /* Decoración lateral sutil que NO rompe el diseño */
+        .side-panda {
+            position: fixed;
+            bottom: 20px;
+            font-size: 4rem;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        .left { left: 30px; }
+        .right { right: 30px; }
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 2rem;
+            top: -10vh;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        footer {
+            margin-top: 60px;
+            padding-bottom: 40px;
+            color: #b2bec3;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="side-panda left">🎋</div>
+<div class="side-panda right">🐾</div>
+
+<header>
+    <h1>🐼 ¡Feliz Cumpleaños! 🐼</h1>
+    <p class="subtitle">Hoy es un día especial para mi pandita especial.</p>
+</header>
+
+<nav>
+    <div class="menu-container">
+        <a href="index.html" class="menu-item active">Inicio</a>
+        <a href="carta.html" class="menu-item">Carta</a>
+        <a href="gacha.html" class="menu-item">Gacha</a>
+    </div>
+</nav>
+
+<div class="content-box">
+    <div class="photo-frame">
+        <img src="https://img.freepik.com/vector-premium/lindo-panda-comiendo-bambu-ilustracion-icono-vector-dibujos-animados-estilo-dibujos-animados-plana_138676-2679.jpg" alt="Panda">
+    </div>
+
+    <div class="info-grid">
+        <div class="info-card"><span>❤️</span><p>Mi Amor</p></div>
+        <div class="info-card"><span>✨</span><p>Mi estrellita de la suerte</p></div>
+        <div class="info-card"><span>🎋</span><p>Mi vida</p></div>
+    </div>
+
+    <div style="margin-top: 40px;">
+        <h2>🐾 ¡Te amo mucho!</h2>
+        <p>¿Por qué no pulsas el botón? A ver que pasa...</p>
+        <button class="btn-action" onclick="surprise()">(Pulsame...)</button>
+    </div>
+</div>
+
+<footer>
+    <p>3 de Marzo • Hecho con amor ❤️</p>
+</footer>
+
+<script>
+    function surprise() {
+        const items = ['🐼', '🎋', '❤️', '🐾', '✨', '🎂', '🎈'];
+        for (let i = 0; i < 50; i++) {
+            setTimeout(() => {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.innerHTML = items[Math.floor(Math.random() * items.length)];
+                p.style.left = Math.random() * 100 + 'vw';
+                const duration = Math.random() * 2 + 3;
+                p.style.animation = `fall ${duration}s linear forwards`;
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), duration * 1000);
+            }, i * 80);
+        }
+    }
+</script>
+
+</body>
+</html>
